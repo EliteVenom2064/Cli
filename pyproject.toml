@@ -27,7 +27,7 @@ dev = ["pytest>=7", "ruff>=0.4"]
 git-tidy = "git_tidy.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/EliteVenom2064/git-tidy"
+Homepage = "https://github.com/EliteVenom2064/Cli"
 
 [tool.setuptools.packages.find]
 where = ["src"]

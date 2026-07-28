@@ -25,6 +25,14 @@ def test_list_branches_marks_current(repo):
     assert not branches['feature'].is_current
 
 
+def test_last_commit_is_timezone_aware_utc(repo):
+    # Committer dates are read as unix timestamps: git's iso-strict output uses a
+    # 'Z' suffix on newer versions, which datetime.fromisoformat rejects before 3.11.
+    branch = list_branches(repo.git)[0]
+    assert branch.last_commit.tzinfo == timezone.utc
+    assert branch.age(datetime.now(timezone.utc)) < timedelta(minutes=5)
+
+
 def test_merged_branch_is_a_candidate(repo):
     repo.run('checkout', '-b', 'feature')
     repo.commit('feature.txt')

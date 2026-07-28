@@ -12,7 +12,7 @@ DEFAULT_PROTECTED = ('main', 'master', 'develop', 'release/*')
 
 _FIELD_SEP = '\x1f'
 _FORMAT = _FIELD_SEP.join(
-    ('%(refname:short)', '%(objectname)', '%(committerdate:iso-strict)', '%(upstream:track)')
+    ('%(refname:short)', '%(objectname)', '%(committerdate:unix)', '%(upstream:track)')
 )
 
 
@@ -65,7 +65,7 @@ def list_branches(git: Git) -> List[Branch]:
             Branch(
                 name=name,
                 sha=sha,
-                last_commit=datetime.fromisoformat(committed),
+                last_commit=datetime.fromtimestamp(int(committed), tz=timezone.utc),
                 upstream_gone=track == '[gone]',
                 is_current=name == current,
             )
