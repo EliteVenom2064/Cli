@@ -7,7 +7,7 @@ Find and delete the local branches you already merged and forgot about.
 ## Install
 
 ```bash
-pipx install git+https://github.com/EliteVenom2064/git-tidy.git
+pipx install git+https://github.com/EliteVenom2064/Cli.git
 ```
 
 Or from a clone:
